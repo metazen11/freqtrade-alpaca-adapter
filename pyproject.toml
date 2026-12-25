@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "freqtrade-alpaca-adapter"
+version = "0.1.0"
+description = "Upgrade-safe Freqtrade Alpaca adapter: thin Exchange subclass over upstream ccxt.alpaca, registered via sitecustomize. Never forks Freqtrade."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["freqtrade>=2026.4", "ccxt>=4.5.4"]
+license = {text = "MIT"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

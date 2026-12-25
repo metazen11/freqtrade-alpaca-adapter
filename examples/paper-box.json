@@ -1,0 +1,32 @@
+{
+    "_comment": [
+        "FT box paper template. Keys stay EMPTY here: the launcher injects",
+        "ALPACA_API_KEY/ALPACA_API_SECRET from the box env at launch (never commit keys).",
+        "Requires: PYTHONPATH=<this repo>+<this repo>/src and FT_ALPACA_ADAPTER=1.",
+        "Paper only: adapter refuses non-paper trader URLs and ALPACA_LIVE_TRADING=1."
+    ],
+    "max_open_trades": 1,
+    "stake_currency": "USD",
+    "stake_amount": 15,
+    "tradable_balance_ratio": 0.99,
+    "fiat_display_currency": "USD",
+    "timeframe": "15m",
+    "dry_run": false,
+    "trading_mode": "spot",
+    "margin_mode": "",
+    "exchange": {
+        "name": "alpaca",
+        "key": "",
+        "secret": "",
+        "ccxt_config": {"urls": {"api": {"trader": "https://paper-api.alpaca.markets", "data": "https://data.alpaca.markets"}}},
+        "ccxt_async_config": {"urls": {"api": {"trader": "https://paper-api.alpaca.markets", "data": "https://data.alpaca.markets"}}},
+        "pair_whitelist": ["BTC/USD"],
+        "pair_blacklist": []
+    },
+    "pairlists": [{"method": "StaticPairList"}],
+    "entry_pricing": {"price_side": "same", "use_order_book": false},
+    "exit_pricing": {"price_side": "same", "use_order_book": false},
+    "order_types": {"entry": "market", "exit": "market", "stoploss": "market"},
+    "bot_name": "alpaca-paper-box",
+    "initial_state": "running"
+}

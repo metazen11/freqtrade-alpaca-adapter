@@ -34,3 +34,24 @@ def test_ccxt_alpaca_validates_in_freqtrade():
 
     valid, *_ = validate_exchange("alpaca")
     assert valid is True
+
+
+def test_resolver_loads_alpaca_subclass():
+    install()
+    cfg = {
+        "dry_run": True, "runmode": "trade", "stake_currency": "USD",
+        "stake_amount": 100, "max_open_trades": 1, "tradable_balance_ratio": 0.99,
+        "fiat_display_currency": "USD", "timeframe": "5m",
+        "exchange": {"name": "alpaca", "key": "", "secret": "",
+                     "ccxt_config": {"urls": {"trader": PAPER_TRADER_URL}},
+                     "ccxt_async_config": {"urls": {"trader": PAPER_TRADER_URL}},
+                     "pair_whitelist": ["BTC/USD"], "pair_blacklist": []},
+        "pairlists": [{"method": "StaticPairList"}],
+        "entry_pricing": {"price_side": "same", "use_order_book": False},
+        "exit_pricing": {"price_side": "same", "use_order_book": False},
+        "order_types": {"entry": "market", "exit": "market", "stoploss": "market"},
+        "trading_mode": "spot", "margin_mode": "",
+    }
+    from freqtrade.resolvers.exchange_resolver import ExchangeResolver
+    ex = ExchangeResolver.load_exchange(cfg, validate=False)
+    assert type(ex).__name__ == "Alpaca"

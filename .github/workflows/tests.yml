@@ -3,9 +3,18 @@ on: [push, pull_request]
 jobs:
   test:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # 2026.3 = previous stable before the 2026.4 pin; verified locally on
+        # py3.11 (freqtrade==2026.3 + ccxt 4.5.99: 8 passed, same on 2026.4).
+        freqtrade: ["2026.4", "2026.3"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
-      - run: pip install -e . pytest
+      # Pin FT (and ccxt, its dep) first so `pip install -e .` cannot upgrade past the matrix leg.
+      - run: pip install "freqtrade==${{ matrix.freqtrade }}" "ccxt>=4.5.4" pytest
+      - run: pip install -e .
+      - run: pip show freqtrade ccxt | grep -E '^(Name|Version):'
       - run: python -m pytest tests/ -q

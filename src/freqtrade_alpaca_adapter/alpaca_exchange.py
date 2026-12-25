@@ -16,7 +16,7 @@ def assert_paper_only(ccxt_configs: list[dict]) -> None:
         raise PaperOnlyError("ALPACA_LIVE_TRADING=1 refuses paper adapter startup")
     for cfg in ccxt_configs:
         urls = (cfg or {}).get("urls") or {}
-        trader = urls.get("trader")
+        trader = urls.get("trader") or (urls.get("api") or {}).get("trader")
         if trader is None:
             continue  # ccxt default is overridden by config template; checked in validate_config
         if trader != PAPER_TRADER_URL:
@@ -34,7 +34,9 @@ class Alpaca(Exchange):
         ex = config.get("exchange", {})
         cfgs = [ex.get("ccxt_config") or {}, ex.get("ccxt_async_config") or {}]
         for cfg in cfgs:
-            if (cfg.get("urls") or {}).get("trader") != PAPER_TRADER_URL:
+            _u = cfg.get("urls") or {}
+            _trader = _u.get("trader") or (_u.get("api") or {}).get("trader")
+            if _trader != PAPER_TRADER_URL:
                 raise PaperOnlyError(
                     "Alpaca adapter requires ccxt urls.trader == "
                     f"{PAPER_TRADER_URL} (paper only)"

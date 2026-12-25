@@ -8,18 +8,18 @@ from freqtrade.exchange import Exchange
 
 
 def test_paper_guard_accepts_paper():
-    assert_paper_only([{"urls": {"trader": PAPER_TRADER_URL}}])
+    assert_paper_only([{"urls": {"api": {"trader": PAPER_TRADER_URL}}}])
 
 
 def test_paper_guard_rejects_live(monkeypatch):
     with pytest.raises(PaperOnlyError):
-        assert_paper_only([{"urls": {"trader": "https://api.alpaca.markets"}}])
+        assert_paper_only([{"urls": {"api": {"trader": "https://api.alpaca.markets"}}}])
 
 
 def test_paper_guard_rejects_live_env(monkeypatch):
     monkeypatch.setenv("ALPACA_LIVE_TRADING", "1")
     with pytest.raises(PaperOnlyError):
-        assert_paper_only([{"urls": {"trader": PAPER_TRADER_URL}}])
+        assert_paper_only([{"urls": {"api": {"trader": PAPER_TRADER_URL}}}])
 
 
 def test_install_registers_for_resolver():
@@ -43,8 +43,8 @@ def test_resolver_loads_alpaca_subclass():
         "stake_amount": 100, "max_open_trades": 1, "tradable_balance_ratio": 0.99,
         "fiat_display_currency": "USD", "timeframe": "5m",
         "exchange": {"name": "alpaca", "key": "", "secret": "",
-                     "ccxt_config": {"urls": {"trader": PAPER_TRADER_URL}},
-                     "ccxt_async_config": {"urls": {"trader": PAPER_TRADER_URL}},
+                     "ccxt_config": {"urls": {"api": {"trader": PAPER_TRADER_URL}}},
+                     "ccxt_async_config": {"urls": {"api": {"trader": PAPER_TRADER_URL}}},
                      "pair_whitelist": ["BTC/USD"], "pair_blacklist": []},
         "pairlists": [{"method": "StaticPairList"}],
         "entry_pricing": {"price_side": "same", "use_order_book": False},

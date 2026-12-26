@@ -1,0 +1,59 @@
+{
+    "_comment": [
+        "Dry-run box template: FT simulates internally, no broker orders, launcher-compliant (check_alpaca_paper requires dry_run=true). Keys empty in git; launcher injects from box env."
+    ],
+    "max_open_trades": 1,
+    "stake_currency": "USD",
+    "stake_amount": 15,
+    "tradable_balance_ratio": 0.99,
+    "fiat_display_currency": "USD",
+    "timeframe": "15m",
+    "dry_run": true,
+    "trading_mode": "spot",
+    "margin_mode": "",
+    "exchange": {
+        "name": "alpaca",
+        "key": "",
+        "secret": "",
+        "ccxt_config": {
+            "urls": {
+                "api": {
+                    "trader": "https://paper-api.alpaca.markets",
+                    "data": "https://data.alpaca.markets"
+                }
+            }
+        },
+        "ccxt_async_config": {
+            "urls": {
+                "api": {
+                    "trader": "https://paper-api.alpaca.markets",
+                    "data": "https://data.alpaca.markets"
+                }
+            }
+        },
+        "pair_whitelist": [
+            "BTC/USD"
+        ],
+        "pair_blacklist": []
+    },
+    "pairlists": [
+        {
+            "method": "StaticPairList"
+        }
+    ],
+    "entry_pricing": {
+        "price_side": "same",
+        "use_order_book": false
+    },
+    "exit_pricing": {
+        "price_side": "same",
+        "use_order_book": false
+    },
+    "order_types": {
+        "entry": "market",
+        "exit": "market",
+        "stoploss": "market"
+    },
+    "bot_name": "alpaca-paper-box-dryrun",
+    "initial_state": "running"
+}
